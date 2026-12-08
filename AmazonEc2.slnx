@@ -1,0 +1,5 @@
+<Solution>
+    <Folder Name="/src/">
+        <Project Path="src/AmazonEc2/AmazonEc2.csproj" />
+    </Folder>
+</Solution>

@@ -1,0 +1,36 @@
+using System;
+using System.Text.Json.Serialization;
+using AmazonEc2.Core.Enum;
+
+namespace AmazonEc2.Models.Enums;
+
+/// <summary>
+/// The current status of Capacity Manager after the update operation.
+/// </summary>
+[JsonConverter(typeof(StringEnumConverter<CapacityManagerStatusUpdateCapacityManagerOrganizationsAccessResult>))]
+public sealed class CapacityManagerStatusUpdateCapacityManagerOrganizationsAccessResult : OpenStringEnum<CapacityManagerStatusUpdateCapacityManagerOrganizationsAccessResult>
+{
+    private CapacityManagerStatusUpdateCapacityManagerOrganizationsAccessResult(string value) : base(value)
+    {
+    }
+
+    public static readonly CapacityManagerStatusUpdateCapacityManagerOrganizationsAccessResult Enabled = new("enabled");
+
+    public static readonly CapacityManagerStatusUpdateCapacityManagerOrganizationsAccessResult Disabled = new(
+        "disabled");
+
+    public TResult Match<TResult>(Func<TResult> onEnabled, Func<TResult> onDisabled, Func<string, TResult> otherwise) =>
+        this switch
+        {
+            _ when this == Enabled => onEnabled(),
+            _ when this == Disabled => onDisabled(),
+            _ => otherwise(Value)
+        };
+
+    public void Match(Action onEnabled, Action onDisabled, Action<string> otherwise)
+    {
+        if (this == Enabled) onEnabled();
+        else if (this == Disabled) onDisabled();
+        else otherwise(Value);
+    }
+}

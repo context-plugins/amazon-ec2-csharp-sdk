@@ -1,0 +1,11 @@
+using AmazonEc2.Models;
+
+namespace AmazonEc2.Requests.CapacityReservationFleetApi;
+
+/// <summary>
+/// The inputs of the CreateCapacityReservationFleet operation.
+/// </summary>
+public sealed record CreateCapacityReservationFleetOperationRequest
+{
+    public required ActionCreateCapacityReservationFleetRequest Body { get; init; }
+}

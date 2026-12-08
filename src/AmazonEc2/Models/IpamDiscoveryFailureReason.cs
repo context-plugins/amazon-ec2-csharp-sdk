@@ -1,0 +1,25 @@
+using System.Text.Json.Serialization;
+using AmazonEc2.Core.Models;
+using AmazonEc2.Models.Enums;
+
+namespace AmazonEc2.Models;
+
+public record IpamDiscoveryFailureReason
+{
+    /// <summary>
+    /// The discovery failure code. assume-role-failure - IPAM could not assume the Amazon Web Services IAM service-linked role. This could be because of any of the following: SLR has not been created yet and IPAM is still creating it. You have opted-out of the IPAM home Region. Account you are using as your IPAM account has been suspended. throttling-failure - IPAM account is already using the allotted transactions per second and IPAM is receiving a throttling error when assuming the Amazon Web Services IAM SLR. unauthorized-failure - Amazon Web Services account making the request is not authorized.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Code")]
+    public CodeIpamDiscoveryFailureReason? Code { get; init; }
+
+    /// <summary>
+    /// The discovery failure message.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Message")]
+    public string? Message { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
+}

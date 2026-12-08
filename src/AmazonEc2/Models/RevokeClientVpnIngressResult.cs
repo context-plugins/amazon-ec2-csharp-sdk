@@ -1,0 +1,14 @@
+using System.Text.Json.Serialization;
+using AmazonEc2.Core.Models;
+
+namespace AmazonEc2.Models;
+
+public record RevokeClientVpnIngressResult
+{
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Status")]
+    public ClientVpnAuthorizationRuleStatus? Status { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
+}

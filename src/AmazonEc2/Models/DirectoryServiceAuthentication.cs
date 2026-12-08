@@ -1,0 +1,17 @@
+using System.Text.Json.Serialization;
+using AmazonEc2.Core.Models;
+
+namespace AmazonEc2.Models;
+
+public record DirectoryServiceAuthentication
+{
+    /// <summary>
+    /// The ID of the Active Directory used for authentication.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("DirectoryId")]
+    public string? DirectoryId { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
+}
